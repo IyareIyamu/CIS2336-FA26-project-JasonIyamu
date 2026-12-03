@@ -52,3 +52,22 @@ HTML5, CSS3, JavaScript, Node.js and Express (backend, Phase 3)
 - The video on the homepage is embedded from YouTube.
 - AI assistance is documented on the References page.
 
+## How to run
+1. Install Node.js (https://nodejs.org).
+2. In the project's main folder, run:
+   ```bash
+   npm install
+   npm start
+   ```
+3. Open http://localhost:8080 in your browser.
+
+## Backend (Node.js + Express)
+| Method | Route | Purpose |
+|--------|-------|---------|
+| GET | `/` | Serves the homepage |
+| GET | `/api/bookings` | Returns all current bookings as JSON |
+| POST | `/api/book` | Validates the booking form, checks room availability, returns a confirmation or decline page |
+
+- Bookings are stored in a JavaScript object in memory, so they reset when the server restarts.
+- A room can only be booked once per date.
+- The server re-validates every field and escapes user input before showing it. 
