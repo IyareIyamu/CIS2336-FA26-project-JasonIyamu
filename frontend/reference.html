@@ -12,35 +12,36 @@
         <nav id="main-nav"></nav>
     </header>
 
-    <main>
+        <main>
         <section>
             <h1>Development Reference & AI Assistance Log</h1>
-            <p>This page documents how AI tools were strategically utilized as an engineering assistant to audit code layout, optimize syntax efficiencies, and verify standard technical practices throughout the web development process.</p>
+            <p>This page documents how AI tools (Claude) were used as an engineering assistant while building this project, including checking code layout, tightening syntax, verifying standard technical practices, and helping with the backend and README.</p>
 
             <div class="reference-log">
                 <h3>1. Architecture Validation</h3>
                 <p><strong>Prompt:</strong> "Review my proposed stack structure (HTML5, CSS3, client-side JS, Node.js/Express) for a student scheduling web app. Are there any potential edge cases or routing issues I should watch out for?"</p>
-                <p><em>Usage:</em> Used to confirm that an in-memory data store structure would accurately process request payloads before writing backend routing scripts.</p>
+                <p><em>Usage:</em> Used to confirm the overall stack and to plan storing bookings in an in-memory object on the server before writing the backend routes.</p>
                 <hr>
 
                 <h3>2. Navigation Menu Optimization</h3>
                 <p><strong>Prompt:</strong> "What is the cleanest method to use vanilla JavaScript for generating a dynamic navigation menu array, and how can I efficiently ensure the active page CSS class persists during local routing?"</p>
-                <p><em>Usage:</em> Assisted in structuring the loop logic for injecting layout items without hardcoding elements into individual pages.</p>
+                <p><em>Usage:</em> Assisted in structuring the loop in <code>script.js</code> that builds the menu from an array of pages and highlights the current page, so the links aren't hardcoded on every page.</p>
                 <hr>
 
                 <h3>3. Interface Component Auditing</h3>
                 <p><strong>Prompt:</strong> "Provide the standard CSS transition properties needed to smoothly toggle a vertical accordion container's maxHeight property for a clean, accessible FAQ accordion component."</p>
-                <p><em>Usage:</em> Implemented to optimize the frontend stylesheet for responsive design and clean UI mechanics.</p>
+                <p><em>Usage:</em> Used for the collapsible FAQ, where each answer's max-height is toggled in the stylesheet and JavaScript.</p>
                 <hr>
 
                 <h3>4. Form Data Validation Verification</h3>
                 <p><strong>Prompt:</strong> "Review the regex pattern requirements to ensure a form text field input strictly validates a 7-digit numeric value for student institutional identification records before submitting the POST request."</p>
-                <p><em>Usage:</em> Used to double-check the HTML field pattern configuration matching local data protocols.</p>
+                <p><em>Usage:</em> Used to double-check the 7-digit PeopleSoft ID rule, which is checked in the browser with JavaScript and again on the server in <code>backend/app.js</code>.</p>
                 <hr>
 
                 <h3>5. Backend Conflict Handling Logic</h3>
                 <p><strong>Prompt:</strong> "Explain the best method to use the JavaScript native .find() matrix parameter array checks to identify duplicate scheduling record timestamps inside an Express post route container."</p>
-                <p><em>Usage:</em> Assisted in optimizing the conditional backend logic block that handles declining or confirming scheduling submissions.</p>
+                <p><em>Usage:</em> Assisted in planning how the backend declines double bookings. The final code stores bookings in an object keyed by room and date and declines the request if that key already exists.</p>
+                <hr>
             </div>
         </section>
     </main>
